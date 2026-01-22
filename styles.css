@@ -1,0 +1,148 @@
+:root {
+    --primary-bg: #f3f6fa;
+    --sidebar-bg: #0e1b33;
+    --card-bg: white;
+    --text-primary: #333;
+    --text-secondary: #666;
+    --accent: #4cc9f0;
+    --success: #28a745;
+    --danger: #dc3545;
+    --shadow: rgba(0,0,0,0.05);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body {
+    display: flex;
+    background: var(--primary-bg);
+    height: 100vh;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: var(--sidebar-bg);
+    color: white;
+    padding: 25px 10px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+}
+.sidebar.collapsed { transform: translateX(-100%); }
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 22px;
+    color: var(--accent);
+}
+.nav-link {
+    padding: 14px;
+    margin: 8px 10px;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.nav-link:hover, .nav-link.active { background: #112a52; }
+.sidebar-toggle {
+    display: none;
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 1000;
+    background: var(--sidebar-bg);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+/* Main Content */
+.content {
+    flex: 1;
+    padding: 25px;
+    overflow-y: auto;
+    transition: margin-left 0.3s ease;
+}
+.content.shifted { margin-left: 0; }
+h1 { margin-bottom: 10px; color: var(--text-primary); text-align: center; }
+.card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px var(--shadow);
+    margin-bottom: 20px;
+    transition: transform 0.2s ease;
+    max-width: 600px;
+    margin: 20px auto;
+}
+.card:hover { transform: translateY(-2px); }
+.flex {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.card-small {
+    flex: 1;
+    min-width: 220px;
+    text-align: center;
+    background: linear-gradient(135deg, var(--card-bg) 0%, #f9f9f9 100%);
+}
+.card-small i { font-size: 2em; margin-bottom: 10px; }
+.card-small h3 { font-size: 1.1em; color: var(--text-secondary); }
+.card-small p { font-size: 28px; font-weight: 600; margin-top: 10px; }
+.label { margin-bottom: 4px; color: var(--text-primary); font-weight: 500; }
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    transition: border-color 0.2s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent); outline: none; }
+button {
+    padding: 12px 20px;
+    border: none;
+    background: var(--sidebar-bg);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 5px;
+    transition: background 0.2s;
+    width: 100%;
+}
+button:hover { background: #112a52; }
+button:disabled { background: #ccc; cursor: not-allowed; }
+.error { color: var(--danger); font-size: 0.9em; margin-bottom: 10px; }
+table {
+    width: 100%;
+    margin-top: 15px;
+    border-collapse: collapse;
+}
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+th { background: var(--sidebar-bg); color: white; }
+.delete-btn { color: var(--danger); cursor: pointer; }
+.recent-transactions { max-height: 300px; overflow-y: auto; }
+.loading { text-align: center; padding: 20px; color: var(--text-secondary); }
+footer { text-align: center; padding: 10px; color: var(--text-secondary); font-size: 0.9em; }
+.welcome { text-align: center; padding: 50px; }
+.welcome h1 { font-size: 3em; color: var(--accent); }
+.welcome p { font-size: 1.2em; margin: 20px 0; }
+.btn-group { display: flex; gap: 20px; justify-content: center; margin-top: 30px; }
+.btn-group button { width: auto; padding: 15px 30px; }
+/* Mobile */
+@media (max-width: 768px) {
+    .sidebar { position: fixed; z-index: 999; height: 100%; }
+    .sidebar-toggle { display: block; }
+    .content { padding: 15px; }
+    .flex { flex-direction: column; }
+    .btn-group { flex-direction: column; }
+}

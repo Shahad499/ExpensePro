@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Tracker | Add Transaction</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+    <div class="sidebar">
+        <h2><i class="fa fa-wallet"></i> ExpensePro</h2>
+        <a href="dashboard.html" class="nav-link"><i class="fa fa-home"></i> Dashboard</a>
+        <a href="add.html" class="nav-link active"><i class="fa fa-plus-circle"></i> Add Transaction</a>
+        <a href="history.html" class="nav-link"><i class="fa fa-list"></i> History</a>
+        <a href="reports.html" class="nav-link"><i class="fa fa-chart-pie"></i> Reports</a>
+        <a href="#" class="nav-link" onclick="logout()"><i class="fa fa-sign-out-alt"></i> Logout</a>
+    </div>
+    <div class="content">
+        <h1>Add Transaction</h1>
+        <div class="card">
+            <div id="formError" class="error" style="display: none;"></div>
+            <label class="label">Type</label>
+            <select id="type">
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+            <label class="label">Amount</label>
+            <input type="number" id="amount" placeholder="Enter amount" min="0.01" step="0.01">
+            <label class="label">Category</label>
+            <select id="category">
+                <option>Food</option>
+                <option>Transport</option>
+                <option>Shopping</option>
+                <option>Rent</option>
+                <option>Salary</option>
+                <option>Other</option>
+            </select>
+            <label class="label">Date</label>
+            <input type="date" id="date">
+            <label class="label">Notes</label>
+            <textarea id="notes" rows="3" placeholder="Optional notes"></textarea>
+            <button onclick="addTransaction()">Save Transaction</button>
+        </div>
+    </div>
+    <footer>ExpensePro v1.1 - Built with ❤️</footer>
+</body>
+</html>
